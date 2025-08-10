@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body>
+<h2> Register</h2>
+{% if messages %}
+<ul>
+{% for msg in messages %}
+
+    <li> {{ msg }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" action="{% url 'registration' %}">
+    {% csrf_token%}
+    {{ form.as_p}}
+    <button type="submit"> Register </button>
+</form>
+
+<P> Already have an account ? <a href="{% url 'login' %} " > Login</a> </P>
+
+
+
+</body>
+</html>
